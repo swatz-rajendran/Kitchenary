@@ -1,0 +1,68 @@
+Building an "Offline-First" app is a smart move for a kitchen environment where Wi-Fi can be spotty. To get the best results from a developer or an AI coding assistant, you need to define the **Data Schema** and the **Sync Strategy** clearly.
+
+Below is an extended, professional-grade technical specification. I have formatted this so you can easily copy it into a text file.
+
+---
+
+## Recipe Vault: Technical Specification & Extended Prompt
+
+### 1. Project Overview
+
+**Goal:** A high-performance, cross-platform mobile application (iOS/Android) for managing personal recipes with a strict "Offline-First" architecture. The app must allow users to create, store, and follow recipes without an active internet connection, ensuring zero latency and high reliability.
+
+### 2. Core Features
+
+* **Recipe Management:** Create, edit, and delete recipes. Support for titles, descriptions, prep time, and difficulty levels.
+* **Dynamic Ingredient System:**
+* Support for multiple unit types (Mass, Volume, Count).
+* Automatic scaling (optional future feature).
+* Ingredient-specific measurement logic (e.g., "3 Cloves" of Garlic vs "500g" of Flour).
+
+
+* **Step-by-Step Mode:** A dedicated UI for cooking that focuses on one instruction at a time to prevent screen clutter.
+* **Offline-First Engine:** All data is persisted locally; UI updates happen instantly without waiting for a server response.
+
+### 3. Technical Stack (Recommended)
+
+* **Framework:** React Native (Expo or CLI).
+* **Local Database:** **WatermelonDB** or **SQLite (via Expo SQLite)**.
+* *Why:* WatermelonDB is optimized for building complex reactive apps in React Native and scales better than AsyncStorage for relational data like Recipes <-> Ingredients.
+
+
+* **State Management:** TanStack Query (React Query) for managing the "server state" if a backend is added later, or simple React Context for local-only.
+* **UI Components:** React Native Paper or Tailwind CSS (NativeWind) for a clean, accessible interface.
+
+---
+
+### 4. Data Architecture
+
+| Entity | Attributes |
+| --- | --- |
+| **Recipe** | `id`, `title`, `description`, `prep_time`, `servings`, `created_at` |
+| **Ingredient** | `id`, `recipe_id`, `name`, `amount`, `unit_type` (ml, g, oz, tsp, etc.) |
+| **Instruction** | `id`, `recipe_id`, `step_number`, `text`, `image_path` (local) |
+
+---
+
+### 5. Implementation Strategy (Local-First)
+
+1. **Persistence Layer:** Initialize the database on app launch. Ensure migrations are handled for future updates.
+2. **Optimistic UI:** When a user adds an ingredient, update the local DB and the UI state immediately.
+3. **Media Storage:** Store recipe images using the device's local file system (using `expo-file-system`), saving only the local URI in the database.
+4. **Step-by-Step Logic:** Implement a FlatList with "paging enabled" or a ViewPager to allow users to swipe through instructions.
+
+### 6. Extended "Developer" Prompt
+
+> "Act as a Lead React Native Developer. Build a Recipe Storage application that is Offline-First. Use **WatermelonDB** for the database layer to ensure high performance with relational data.
+> **Specific Requirements:**
+> 1. Create a Schema that links Recipes to a many-to-one relationship with Ingredients and Instructions.
+> 2. Implement an 'Ingredient Input' component that allows users to select a unit (kg, g, lbs, cup, etc.) from a dropdown and input a numerical value.
+> 3. Build a 'Cooking Mode' screen using a horizontal swiper where each slide is a single 'Instruction' step.
+> 4. Ensure the UI is responsive for both iOS and Android.
+> 5. Prioritize local persistence—the app should be fully functional with Airplane Mode turned on."
+> 
+> 
+
+---
+
+**Would you like me to generate the initial React Native code structure or the Database Schema file for WatermelonDB based on this spec?**
