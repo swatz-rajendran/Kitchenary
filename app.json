@@ -1,16 +1,18 @@
 {
   "expo": {
-    "name": "recipe",
-    "slug": "recipe",
+    "name": "Kitchenary",
+    "slug": "kitchenary",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "description": "Your culinary creation companion - collect, organize, and share your favorite recipes",
+    "primaryColor": "#FF6B35",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFE5D9"
     },
     "ios": {
       "supportsTablet": true
@@ -18,13 +20,16 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FFE5D9"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "Kitchenary - Your Recipe Collection",
+      "shortName": "Kitchenary",
+      "description": "Collect, organize, and share your favorite recipes"
     }
   }
 }

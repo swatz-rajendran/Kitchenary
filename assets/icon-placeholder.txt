@@ -1,0 +1,30 @@
+CULINAGE ICON FILES - CREATION INSTRUCTIONS
+
+This folder needs the following icon files for Culinage:
+
+1. **favicon.svg** (32x32) - Browser tab icon
+   - Create a new file named "favicon.svg"
+   - Copy this SVG code:
+   ```svg
+   <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+     <g stroke="#FF6B35" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+       <ellipse cx="16" cy="22" rx="8" ry="3" />
+       <polygon points="8,22 10,14 16,10 22,14 24,22" />
+       <rect x="8" y="20" width="16" height="1" fill="#FF6B35" />
+     </g>
+   </svg>
+   ```
+
+2. **icon.png** (1024x1024) - Main app icon
+   - Use the full logo SVG from docs/logo-design.md
+   - Convert to 1024x1024 PNG with transparent background
+
+3. **adaptive-icon.png** (1024x1024) - Android adaptive icon
+   - Use the chef hat only (no background)
+   - Convert to 1024x1024 PNG
+
+4. **splash-icon.png** (1024x1024) - Splash screen
+   - Use full logo on #FFE5D9 background
+   - Convert to 1024x1024 PNG
+
+Use online converters like cloudconvert.com or svg2png.com
